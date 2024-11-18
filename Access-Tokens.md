@@ -33,7 +33,7 @@ $authentication = new Authentication( array( // instantiate authentication
 ) );
 
 // get access token from code
-$tokenFromCode = $authentication->getAccessTokenFromCode( $_GET['auth_code'] );
+$tokenFromCode = $authentication->generateAccessToken( $_GET['auth_code'] );
 
 // access token 
 $userToken = $tokenFromCode['access_token'];
