@@ -22,3 +22,18 @@ echo '<a href="' . $advertiserAuthorizationUrl . '">' .
     'Continue With TikTok' .
 '</a>';
 ```
+## TikTok Access Token
+Once the user logs in through TikTok, TikTok redirects them to your redirect uri and appends on a code. For the above example, once the user logs in, TikTok would redirect them to "[https://path/to/tiktok/login/redirect.php?code={code}](https://path/to/tiktok/login/redirect.php?code=%7Bcode%7D)". We then can exchange this code for an access token.
+```php
+use TikTokAds\Authentication\Authentication;
+
+$authentication = new Authentication( array( // instantiate authentication
+    'app_id' => '<APP_ID>', // your app id 
+    'app_secret' => '<APP_SECRET>' // your app secret
+) );
+
+// get access token from code
+$tokenFromCode = $authentication->getAccessTokenFromCode( $_GET['code'] );
+
+// access token 
+$userToken = $tokenFromCode['access_token'];
