@@ -7,8 +7,8 @@ Display a link for the user to click on and login with TikTok. Once the user log
 use TikTokAds\Authentication\Authentication;
 
 $authentication = new Authentication( array( // instantiate authentication
-    'app_id' => <APP_ID>, // your app id 
-    'app_secret' => <APP_SECRET> // your app secret
+    'app_id' => '<APP_ID>', // your app id 
+    'app_secret' => '<APP_SECRET>' // your app secret
 ) );
 
 // uri TikTok will send the user to after they login that must match what you have in your app dashboard
@@ -19,6 +19,6 @@ $advertiserAuthorizationUrl = $authentication->getAdvertiserAuthenticationUrl( $
 
 // display login dialog link
 echo '<a href="' . $advertiserAuthorizationUrl . '">' .
-    '<img src="/path/to/tiktok/logo.png" /> Continue With TikTok' .
+    'Continue With TikTok' .
 '</a>';
 ```
