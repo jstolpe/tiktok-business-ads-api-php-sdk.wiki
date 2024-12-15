@@ -74,6 +74,6 @@ $campaign = new Campaign( array( // instantiate with params
 
 $campaign->update( array( // get campaign vars
     CampaignFields::ADVERTISER_ID => $advertiserId,
-    CampaignFields::CAMPAIGN_NAME=> '<CAMPAIGN_NAME>'
+    CampaignFields::CAMPAIGN_NAME => '<CAMPAIGN_NAME>'
 ) );
 ```
