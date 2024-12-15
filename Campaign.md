@@ -42,11 +42,11 @@ $campaign = new Campaign( array( // instantiate with params
 $campaigns = $campaign->getSelf( array( // get campaign vars
     CampaignFields::ADVERTISER_ID => $advertiserId,
     CampaignFields::PAGE_SIZE => 1,
-    CampaignFields::PAGE => 1
+    CampaignFields::PAGE => 1,
     CampaignFields::FILTERING => array( // filter array
         CampaignFields::CAMPAIGN_IDS => array(
-            '1780206545758257', //My 1st Test TikTokAds Campaign
-	    '1780763410902049' //Another Test Campaign
+            '<CAMPAIGN_ID>',
+	    '<CAMPAIGN_ID>'
         )
     )
 ) );
@@ -60,4 +60,20 @@ if ( $campaign->prevPageRequest ) {
     // get prev page
     $nextPage = $campaign->getPagePrev();
 }
+```
+## Update Campaign
+Update campaign.
+```php
+use TikTokAds\Campaign\Campaign;
+use TikTokAds\Campaign\CampaignFields;
+
+$campaign = new Campaign( array( // instantiate with params
+    'environment' => $environment,
+    'access_token' => $accessToken
+) );
+
+$campaign->update( array( // get campaign vars
+    CampaignFields::ADVERTISER_ID => $advertiserId,
+    CampaignFields::CAMPAIGN_NAME=> '<CAMPAIGN_NAME>'
+) );
 ```
