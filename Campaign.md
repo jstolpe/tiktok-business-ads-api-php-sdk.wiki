@@ -85,13 +85,13 @@ use TikTokAds\Campaign\Campaign;
 use TikTokAds\Campaign\CampaignFields;
 
 $campaign = new Campaign( array( // instantiate with params
-    'environment' => $environment,
-    'access_token' => $accessToken
+    'environment' => '<ENVIRONMENT>',
+    'access_token' => '<ACCESS_TOKEN>'
 ) );
 
 $campaign->update( getQuotaInfo( // get campaign vars
-    CampaignFields::ADVERTISER_ID => $advertiserId,
-    CampaignFields::CAMPAIGN_ID => $campaignId,
-    CampaignFields::CAMPAIGN_NAME => '<CAMPAIGN_NAME>'
+    CampaignFields::ADVERTISER_ID => '<ADVERTISER_ID>',
+    CampaignFields::APP_ID => '<APP_ID>',
+    CampaignFields::CAMPAIGN_ID => $campaignId
 ) );
 ```
