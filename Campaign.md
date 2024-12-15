@@ -34,6 +34,11 @@ Get info for a list of campaign ids.
 use TikTokAds\Campaign\Campaign;
 use TikTokAds\Campaign\CampaignFields;
 
+$campaign = new Campaign( array( // instantiate with params
+    'environment' => $environment,
+    'access_token' => $accessToken
+) );
+
 $campaigns = $campaign->getSelf( array( // get campaign vars
     CampaignFields::ADVERTISER_ID => $advertiserId,
     CampaignFields::PAGE_SIZE => 1,
