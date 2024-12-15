@@ -89,9 +89,29 @@ $campaign = new Campaign( array( // instantiate with params
     'access_token' => '<ACCESS_TOKEN>'
 ) );
 
-$campaign->update( getQuotaInfo( // get campaign vars
+$campaign->getQuotaInfo( array( // campaign params
     CampaignFields::ADVERTISER_ID => '<ADVERTISER_ID>',
     CampaignFields::APP_ID => '<APP_ID>',
     CampaignFields::CAMPAIGN_ID => '<CAMPAIGN_ID>'
+) );
+```
+## Update Campaign Operation Status
+Use this endpoint to enable, disable or delete a campaign. 
+```php
+use TikTokAds\Campaign\Campaign;
+use TikTokAds\Campaign\CampaignFields;
+
+$campaign = new Campaign( array( // instantiate with params
+    'environment' => '<ENVIRONMENT>',
+    'access_token' => '<ACCESS_TOKEN>'
+) );
+
+$campaign->statusUpdate( array( // campaign params
+    CampaignFields::ADVERTISER_ID => '<ADVERTISER_ID>',
+    CampaignFields::CAMPAIGN_IDS => array(
+        '<CAMPAIGN_ID>',
+        '<CAMPAIGN_ID>'
+    ),
+    CampaignFields::OPERATION_STATUS => '<OPERATION_STATUS>'
 ) );
 ```
