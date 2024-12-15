@@ -35,12 +35,12 @@ use TikTokAds\Campaign\Campaign;
 use TikTokAds\Campaign\CampaignFields;
 
 $campaign = new Campaign( array( // instantiate with params
-    'environment' => $environment,
-    'access_token' => $accessToken
+    'environment' => '<ENVIRONMENT>',
+    'access_token' => '<ACCESS_TOKEN>'
 ) );
 
 $campaigns = $campaign->getSelf( array( // get campaign vars
-    CampaignFields::ADVERTISER_ID => $advertiserId,
+    CampaignFields::ADVERTISER_ID => '<ADVERTISER_ID>',
     CampaignFields::PAGE_SIZE => 1,
     CampaignFields::PAGE => 1,
     CampaignFields::FILTERING => array( // filter array
@@ -68,11 +68,28 @@ use TikTokAds\Campaign\Campaign;
 use TikTokAds\Campaign\CampaignFields;
 
 $campaign = new Campaign( array( // instantiate with params
+    'environment' => '<ENVIRONMENT>',
+    'access_token' => '<ACCESS_TOKEN>'
+) );
+
+$campaign->update( array( // get campaign vars
+    CampaignFields::ADVERTISER_ID => '<ADVERTISER_ID>',
+    CampaignFields::CAMPAIGN_ID => $campaignId,
+    CampaignFields::CAMPAIGN_NAME => '<CAMPAIGN_NAME>'
+) );
+```
+## Get Campaign Quota Info
+Use this endpoint to get the quota for Dedicated Campaigns per ad network, the ad group quota under a campaign, and the ad quota for an ad group within a SKAN 4.0 Dedicated Campaign.
+```php
+use TikTokAds\Campaign\Campaign;
+use TikTokAds\Campaign\CampaignFields;
+
+$campaign = new Campaign( array( // instantiate with params
     'environment' => $environment,
     'access_token' => $accessToken
 ) );
 
-$campaign->update( array( // get campaign vars
+$campaign->update( getQuotaInfo( // get campaign vars
     CampaignFields::ADVERTISER_ID => $advertiserId,
     CampaignFields::CAMPAIGN_ID => $campaignId,
     CampaignFields::CAMPAIGN_NAME => '<CAMPAIGN_NAME>'
