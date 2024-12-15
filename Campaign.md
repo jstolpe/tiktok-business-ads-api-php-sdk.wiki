@@ -92,6 +92,6 @@ $campaign = new Campaign( array( // instantiate with params
 $campaign->update( getQuotaInfo( // get campaign vars
     CampaignFields::ADVERTISER_ID => '<ADVERTISER_ID>',
     CampaignFields::APP_ID => '<APP_ID>',
-    CampaignFields::CAMPAIGN_ID => $campaignId
+    CampaignFields::CAMPAIGN_ID => '<CAMPAIGN_ID>'
 ) );
 ```
