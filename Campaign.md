@@ -41,8 +41,8 @@ $campaign = new Campaign( array( // instantiate with params
 
 $campaigns = $campaign->getSelf( array( // get campaign vars
     CampaignFields::ADVERTISER_ID => '<ADVERTISER_ID>',
-    CampaignFields::PAGE_SIZE => 1,
-    CampaignFields::PAGE => 1,
+    CampaignFields::PAGE_SIZE => <PAGE_SIZE>,
+    CampaignFields::PAGE => <PAGE>,
     CampaignFields::FILTERING => array( // filter array
         CampaignFields::CAMPAIGN_IDS => array(
             '<CAMPAIGN_ID>',
