@@ -4,8 +4,8 @@ To create a campaign with the TikTok API you need to have and advertiser id and 
 Create a campaign with the TikTok API PHP SDK.
 ```php
 /**
-* CAMPAIGN
-*/
+ * CAMPAIGN
+ */
 use TikTokAds\Campaign\Campaign;
 use TikTokAds\Campaign\CampaignFields;
 
@@ -29,5 +29,33 @@ if ( $newCampaign->hasErrors() ) { // errors in creation
     echo 'Error: ' . $newCampaign->message;
 } else { // no errors
     echo  'Campaign ID: ' . $newCampaign->data->campaign_id;
+}
+```
+## Get Campaign
+Get info for a list of campaign ids.
+```php
+/**
+ * CAMPAIGN GET
+ */
+$campaigns = $campaign->getSelf( array( // get campaign vars
+    CampaignFields::ADVERTISER_ID => $advertiserId,
+    CampaignFields::PAGE_SIZE => 1,
+    CampaignFields::PAGE => 1
+    CampaignFields::FILTERING => array( // filter array
+        CampaignFields::CAMPAIGN_IDS => array(
+            '1780206545758257', //My 1st Test TikTokAds Campaign
+	    '1780763410902049' //Another Test Campaign
+        )
+    )
+) );
+
+if ( $campaign->nextPageRequest ) {
+    // get next page
+    $nextPage = $campaign->getPageNext();
+}
+
+if ( $campaign->prevPageRequest ) {
+    // get prev page
+    $nextPage = $campaign->getPagePrev();
 }
 ```
