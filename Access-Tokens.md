@@ -1,6 +1,6 @@
 To get an access token, users must first login through the TikTok login dialog. TikTok will then send the user back to your redirect uri with a code variable in the url which you then exchange for an access token. We can also refresh or revoke an access token.
 
-[YouTube Tutorial](https://www.youtube.com/watch?v=Dyz8j_gSwlA&list=PL0glhsZ01I-BWnpaKgiz07Gh-l0D32qLG&index=1)
+[YouTube Tutorial](https://www.youtube.com/watch?v=N8lMo9HVmfA&list=PL0glhsZ01I-BWnpaKgiz07Gh-l0D32qLG&index=1)
 
 ## TikTok Login Dialog
 Display a link for the user to click on and login with TikTok. Once the user logs in with TikTok, TikTok will send them to the redirect uri. The redirect uri in your code must also be entered in the TikTok Login settings of you app under "Redirect URIs" section under "Login Kit".
