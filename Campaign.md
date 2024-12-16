@@ -1,5 +1,7 @@
 To create a campaign with the TikTok API you need to have and advertiser id and an access token.
 
+[YouTube Tutorial](https://www.youtube.com/watch?v=Dyz8j_gSwlA&list=PL0glhsZ01I-BWnpaKgiz07Gh-l0D32qLG&index=2)
+
 ## Create Campaign
 Create a campaign with the TikTok API PHP SDK.
 ```php
